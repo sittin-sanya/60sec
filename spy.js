@@ -93,9 +93,14 @@
     'الكلمة دي كانت موجودة أيام زمان ولا جديدة؟'
   ];
 
+  // فئات الكلمات، بترتيب ظهورها في الديك
+  var CATS = [];
+  WORDS.forEach(function (w) { if (CATS.indexOf(w[1]) < 0) CATS.push(w[1]); });
+
   var LS_ROSTER = 'qa3da-spy-roster';
   var LS_DECK = 'qa3da-spy-deck';
   var LS_LAST = 'qa3da-spy-last';
+  var LS_CAT = 'qa3da-spy-cat';
 
   function lsGet(k, fb) {
     try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; }
@@ -117,6 +122,8 @@
   /* ---------- حالة ---------- */
   var roster = lsGet(LS_ROSTER, null);
   if (!Array.isArray(roster)) roster = [];
+  var cat = lsGet(LS_CAT, 'all');
+  if (cat !== 'all' && CATS.indexOf(cat) < 0) cat = 'all';
   var order = [];       // أسماء اللاعبين في الجولة
   var idx = 0;          // مين واقف دلوقتي
   var spyName = null;   // الجاسوس (مرة واحدة بس في الجولة)
@@ -140,8 +147,15 @@
   function nextWord() {
     var used = lsGet(LS_DECK, []);
     if (!Array.isArray(used)) used = [];
-    var pool = WORDS.filter(function (w) { return used.indexOf(w[0]) < 0; });
-    if (!pool.length) { used = []; pool = WORDS.slice(); }
+    var inCat = WORDS.filter(function (w) { return cat === 'all' || w[1] === cat; });
+    var pool = inCat.filter(function (w) { return used.indexOf(w[0]) < 0; });
+    if (!pool.length) {
+      // الفئة دي خلصت، بنرجع نخلطها من الأول لوحدها
+      used = used.filter(function (u) {
+        return !inCat.some(function (w) { return w[0] === u; });
+      });
+      pool = inCat.slice();
+    }
     var chosen = pick(pool);
     used.push(chosen[0]);
     lsSet(LS_DECK, used);
@@ -192,6 +206,7 @@
       '.spy-timer { font-size: 44px; font-weight: 800; color: var(--teal-dark); line-height: 1.2; margin: 6px 0 2px; }',
       '.spy-timer.low { color: var(--red); animation: pulse 1s ease-in-out infinite; }',
       '.spy-prompt { font-size: 17px; line-height: 1.9; margin: 12px 0; padding: 12px 14px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); }',
+      '.spy-catlabel { color: var(--ink2); font-size: 13px; margin: 14px 0 0; }',
       '.spy-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0 4px; }',
       '.spy-chips button { min-height: 40px; padding: 8px 14px; font-size: 14px; }',
       'body[data-theme="night"] .spy-word { color: var(--teal); }',
@@ -236,6 +251,10 @@
       return '<button class="ghost" data-del="' + i + '">' + esc(n) + ' ✕</button>';
     }).join('');
     var enough = roster.length >= MIN_PLAYERS;
+    var catChips = '<button class="' + (cat === 'all' ? 'selected' : 'ghost') + '" data-cat="all">🎲 عشوائي</button>';
+    CATS.forEach(function (c) {
+      catChips += '<button class="' + (cat === c ? 'selected' : 'ghost') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
+    });
     card.innerHTML =
       '<h2>🕵️ أنا الجاسوس</h2>' +
       '<p class="hint">مين اللي قاعد معاكم؟ سجّلوا الأسماء، وبعدين الموبايل هيتعدى على كل واحد لوحده.</p>' +
@@ -243,6 +262,8 @@
       '<div class="spy-btnrow"><button class="teal" id="spyAddName">➕ ضيف</button>' +
       '<button class="ghost" id="spyUseGame">👥 استخدم أسماء اللعبة</button></div>' +
       '<div class="spy-chips" id="spyChips">' + chips + '</div>' +
+      '<div class="spy-catlabel">فئة الكلمات</div>' +
+      '<div class="spy-chips" id="spyCatRow">' + catChips + '</div>' +
       (enough ? '' : '<p class="spy-err">محتاج ' + ar(MIN_PLAYERS) + ' لاعبين على الأقل. لسه ناقص ' + ar(MIN_PLAYERS - roster.length) + '.</p>') +
       '<div class="spy-btnrow">' +
       '<button class="teal" id="spyGo"' + (enough ? '' : ' disabled') + '>يلا نوزّع الكلمات</button>' +
@@ -254,6 +275,14 @@
     $('spyUseGame').onclick = useGameNames;
     $('spyCancel').onclick = hide;
     $('spyGo').onclick = startRound;
+    Array.prototype.forEach.call(card.querySelectorAll('[data-cat]'), function (b) {
+      b.onclick = function () {
+        cat = b.getAttribute('data-cat');
+        lsSet(LS_CAT, cat);
+        beep('add');
+        renderSetup();
+      };
+    });
     Array.prototype.forEach.call(card.querySelectorAll('[data-del]'), function (b) {
       b.onclick = function () {
         roster.splice(Number(b.getAttribute('data-del')), 1);
@@ -327,6 +356,7 @@
     if (isSpy) {
       body =
         '<div class="spy-spy">أنت الجاسوس 🕵️</div>' +
+        '<div class="spy-cat">الفئة: ' + esc(wordCat) + '</div>' +
         '<p class="spy-spy-note">مفيش كلمة عندك. اسمع أسئلة الباقي كويس، وحاول تعرف الكلمة من كلامهم، وخلّيهم يشكوا في حد تاني.</p>';
     } else {
       body =
