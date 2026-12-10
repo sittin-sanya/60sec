@@ -194,6 +194,7 @@
       '.spy-prompt { font-size: 17px; line-height: 1.9; margin: 12px 0; padding: 12px 14px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); }',
       '.spy-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0 4px; }',
       '.spy-chips button { min-height: 40px; padding: 8px 14px; font-size: 14px; }',
+      'body[data-theme="night"] .spy-word { color: var(--teal); }',
       '.spy-err { color: var(--red); font-size: 14px; line-height: 1.8; margin: 8px 0 0; }',
       '.spy-tag { display: inline-block; background: var(--bg); border: 1px solid var(--line); color: var(--ink2); border-radius: 20px; padding: 4px 12px; font-size: 12px; margin-bottom: 12px; }',
       '.spy-btnrow { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }'
@@ -244,7 +245,7 @@
       '<div class="spy-chips" id="spyChips">' + chips + '</div>' +
       (enough ? '' : '<p class="spy-err">محتاج ' + ar(MIN_PLAYERS) + ' لاعبين على الأقل. لسه ناقص ' + ar(MIN_PLAYERS - roster.length) + '.</p>') +
       '<div class="spy-btnrow">' +
-      '<button class="primary" id="spyGo"' + (enough ? '' : ' disabled') + '>يلا نوزّع الكلمات</button>' +
+      '<button class="teal" id="spyGo"' + (enough ? '' : ' disabled') + '>يلا نوزّع الكلمات</button>' +
       '<button class="ghost" id="spyCancel">إلغاء</button>' +
       '</div>';
 
@@ -336,7 +337,7 @@
     card.innerHTML =
       '<div class="spy-who">' + esc(name) + '</div>' +
       body +
-      '<div class="spy-btnrow"><button class="primary" id="spyHideBtn">' +
+      '<div class="spy-btnrow"><button class="teal" id="spyHideBtn">' +
       (last ? 'تمام، يلا نبدأ الأسئلة ➡️' : 'خبّي ومرّر اللي بعده 👋') +
       '</button></div>' +
       '<div class="spy-progress">' + ar(idx + 1) + ' من ' + ar(order.length) + '</div>';
@@ -363,7 +364,7 @@
       '<button class="ghost" id="spyNextPrompt">سؤال تاني 🔄</button>' +
       '<button id="spyMore">➕ دقيقة كمان</button>' +
       '</div>' +
-      '<div class="spy-btnrow"><button class="primary" id="spyReveal">اكشفوا الجاسوس 👀</button></div>';
+      '<div class="spy-btnrow"><button class="teal" id="spyReveal">اكشفوا الجاسوس 👀</button></div>';
     $('spyNextPrompt').onclick = function () {
       promptIdx = (promptIdx + 1) % PROMPTS.length;
       $('spyPrompt').textContent = PROMPTS[promptIdx];
@@ -414,7 +415,7 @@
       '<div class="spy-word">' + esc(word) + '</div>' +
       '<div class="spy-cat">الفئة: ' + esc(wordCat) + '</div>' +
       '<div class="spy-btnrow">' +
-      '<button class="primary" id="spyAgain">🔄 جولة تانية</button>' +
+      '<button class="teal" id="spyAgain">🔄 جولة تانية</button>' +
       '<button class="ghost" id="spyChange">غيّر اللاعبين</button>' +
       '<button class="ghost" id="spyClose">اقفل</button>' +
       '</div>';
