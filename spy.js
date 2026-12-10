@@ -430,6 +430,13 @@
     style();
     buildSection();
     buildOverlay();
+    // اللعبة بقت نسخة ١٢ بوجود وضع الجاسوس
+    try {
+      var tag = document.getElementById('buildTag');
+      if (tag && tag.textContent.indexOf('نسخة ١١') === 0) {
+        tag.textContent = 'نسخة ١٢ (لازم كل اللاعبين على نفس النسخة)';
+      }
+    } catch (e) {}
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);
