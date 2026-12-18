@@ -13,11 +13,20 @@
 
   var COMMANDS = ['seeOwn', 'seeOther', 'swap', 'give', 'all', 'basra', 'seeswap', 'wild'];
 
+  var AR_D = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+  function arNum(n) {
+    var s = String(n), out = '';
+    for (var i = 0; i < s.length; i++) {
+      var ch = s[i];
+      out += (ch >= '0' && ch <= '9') ? AR_D[+ch] : ch;
+    }
+    return out;
+  }
   function cardLabel(c) {
     switch (c.k) {
-      case 'num': return String(c.v);
-      case 'seeOwn': return String(c.v);
-      case 'seeOther': return String(c.v);
+      case 'num': return arNum(c.v);
+      case 'seeOwn': return arNum(c.v);
+      case 'seeOther': return arNum(c.v);
       case 'swap': return 'خد وهات';
       case 'give': return 'خد بس';
       case 'all': return 'كعب داير';
