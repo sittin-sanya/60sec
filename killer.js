@@ -65,7 +65,7 @@
     'الإسكندرية', 'بورسعيد', 'المنصورة', 'حلوان'];
   var VICTIMS = ['صاحب محل ذهب', 'مدرب كورة', 'طباخ مشهور', 'مغني مهرجانات', 'سواق تاكسي',
     'صاحب كافيه', 'مذيع راديو', 'مهندس ديكور', 'صاحب جيم', 'بائع فول'];
-  var CRIMES = ['اتلقى ضربة على راسه في الجراج', 'اتسمم في كوباية القهوة', 'اتسرقت الخزنة واتلقى مقتول',
+  var CRIMES = ['اتلقى ضربة على راسه في الجراج', 'اتسمم في كوباية القهوة', 'اتلقى مقتول بعد ما الخزنة اتسرقت',
     'اتلقى مقتول في السطوح', 'اتخطف واتلقى تحت الكوبري', 'اتلقى مقتول جوه المحل'];
   var MOTIVES = ['خناقة على إيجار', 'خسارة كبيرة في القمار', 'غيرة', 'سر قديم', 'فلوس مش بتاعته',
     'خلاف على ورث', 'وعد اتاخد ومحصلش'];
@@ -182,7 +182,7 @@
       '.kl-clue .t { font-size: 17px; font-weight: 700; line-height: 1.6; }',
       '@keyframes klIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }',
       '.kl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 4px; }',
-      '.kl-s { position: relative; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); padding: 8px 4px 6px; cursor: pointer; text-align: center; min-height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: opacity .15s, transform .12s; }',
+      '.kl-s { position: relative; width: 100%; font-family: inherit; color: var(--ink); border: 1px solid var(--line); border-radius: 14px; background: var(--bg); padding: 8px 4px 6px; cursor: pointer; text-align: center; min-height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: opacity .15s, transform .12s; }',
       '.kl-s:active { transform: scale(.96); }',
       '.kl-s .em { font-size: 34px; line-height: 1.15; }',
       '.kl-s .nm { font-size: 11px; color: var(--ink2); }',
@@ -338,9 +338,11 @@
     if (!g || !cs) return;
     g.innerHTML = '';
     cs.board.forEach(function (b, i) {
-      var d = document.createElement('div');
+      var d = document.createElement('button');
+      d.type = 'button';
       d.className = 'kl-s' + (out.indexOf(i) >= 0 ? ' out' : '');
       d.setAttribute('data-i', String(i));
+      d.setAttribute('aria-pressed', out.indexOf(i) >= 0 ? 'true' : 'false');
       d.innerHTML = '<span class="em">' + b.s.e + '</span><span class="nm">' + esc(b.name) + '</span><span class="x">✕</span>';
       d.onclick = function () { toggleSuspect(i, d); };
       g.appendChild(d);
@@ -352,6 +354,7 @@
     var at = out.indexOf(i);
     if (at >= 0) out.splice(at, 1); else out.push(i);
     el.classList.toggle('out');
+    el.setAttribute('aria-pressed', out.indexOf(i) >= 0 ? 'true' : 'false');
     var left = GRID - out.length;
     var note = $('klNote');
     if (note) {
