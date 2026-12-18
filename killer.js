@@ -17,40 +17,46 @@
   /* ---------- المشتبهين ----------
      كل مشتبه ليه صفات ظاهرة في وشه (الايموجي): النوع، لون الشعر،
      الصلع، الدقن، والغطا على الراس. التلميحات بتتشال من الصفات دي. */
+  /* كل مشتبه ليه صفات ظاهرة في وشه ومش ممكن تغلط فيها:
+     النوع، نظارة، شنب، دقن، كمامة، وحاجة على الراس.
+     الصفات دي هي كل اللي التلميحات بتتكلم عنه. */
   var SUSPECTS = [
-    { e: '👨', g: 'm', hair: 'black', head: false },
-    { e: '👱‍♂️', g: 'm', hair: 'blonde', head: false },
-    { e: '👨‍🦰', g: 'm', hair: 'red', head: false },
-    { e: '👨‍🦲', g: 'm', hair: 'bald', head: false },
-    { e: '🤓', g: 'm', hair: 'black', head: false },
-    { e: '👮', g: 'm', hair: 'hidden', head: true },
-    { e: '👷', g: 'm', hair: 'hidden', head: true },
-    { e: '👳', g: 'm', hair: 'hidden', head: true },
-    { e: '👨‍🍳', g: 'm', hair: 'hidden', head: true },
-    { e: '👩', g: 'f', hair: 'black', head: false },
-    { e: '👱‍♀️', g: 'f', hair: 'blonde', head: false },
-    { e: '👩‍🦰', g: 'f', hair: 'red', head: false },
-    { e: '👩‍🦲', g: 'f', hair: 'bald', head: false },
-    { e: '🧕', g: 'f', hair: 'hidden', head: true }
+    { e: '👨', g: 'm', glasses: false, mustache: false, beard: false, mask: false, head: false },
+    { e: '👴', g: 'm', glasses: false, mustache: false, beard: false, mask: false, head: false },
+    { e: '🧔', g: 'm', glasses: false, mustache: false, beard: true, mask: false, head: false },
+    { e: '🎅', g: 'm', glasses: false, mustache: false, beard: true, mask: false, head: true },
+    { e: '👮', g: 'm', glasses: false, mustache: false, beard: false, mask: false, head: true },
+    { e: '👷', g: 'm', glasses: false, mustache: false, beard: false, mask: false, head: true },
+    { e: '👳', g: 'm', glasses: false, mustache: false, beard: false, mask: false, head: true },
+    { e: '🤴', g: 'm', glasses: false, mustache: false, beard: false, mask: false, head: true },
+    { e: '👩', g: 'f', glasses: false, mustache: false, beard: false, mask: false, head: false },
+    { e: '👵', g: 'f', glasses: false, mustache: false, beard: false, mask: false, head: false },
+    { e: '🧕', g: 'f', glasses: false, mustache: false, beard: false, mask: false, head: true },
+    { e: '🤶', g: 'f', glasses: false, mustache: false, beard: false, mask: false, head: true },
+    { e: '👸', g: 'f', glasses: false, mustache: false, beard: false, mask: false, head: true },
+    { e: '👰', g: 'f', glasses: false, mustache: false, beard: false, mask: false, head: true },
+    { e: '🤓', g: 'x', glasses: true, mustache: false, beard: false, mask: false, head: false },
+    { e: '🥸', g: 'x', glasses: true, mustache: true, beard: false, mask: false, head: false },
+    { e: '😷', g: 'x', glasses: false, mustache: false, beard: false, mask: true, head: false },
+    { e: '🥷', g: 'x', glasses: false, mustache: false, beard: false, mask: true, head: true }
   ];
 
   /* ---------- التلميحات ---------- */
-  // مشتبه لابس حاجة على راسه = شعره مش ظاهر، فمفيش تلميح شعر بيشيله
-  var HAIR = function (s, v) { return s.hair === 'hidden' || s.hair === v; };
-  var NOTHAIR = function (s, v) { return s.hair === 'hidden' || s.hair !== v; };
+  /* كل تلميح بيتكلم عن صفة واحدة بس، وواضحة في الوش من غير أي تخمين.
+     مفيش أي تلميح عن لون الشعر خلاص. */
   var CLUES = [
-    { t: 'القاتل راجل.', f: function (s) { return s.g === 'm'; } },
-    { t: 'القاتل ست.', f: function (s) { return s.g === 'f'; } },
-    { t: 'القاتل ليس أشقر.', f: function (s) { return NOTHAIR(s, 'blonde'); } },
-    { t: 'القاتل شعره أشقر.', f: function (s) { return HAIR(s, 'blonde'); } },
-    { t: 'القاتل ليس شعره أحمر.', f: function (s) { return NOTHAIR(s, 'red'); } },
-    { t: 'القاتل شعره أحمر.', f: function (s) { return HAIR(s, 'red'); } },
-    { t: 'القاتل شعره أسود.', f: function (s) { return HAIR(s, 'black'); } },
-    { t: 'القاتل ليس شعره أسود.', f: function (s) { return NOTHAIR(s, 'black'); } },
-    { t: 'القاتل أصلع.', f: function (s) { return s.hair === 'bald'; } },
-    { t: 'القاتل ليس أصلع.', f: function (s) { return s.hair !== 'bald'; } },
+    { t: 'القاتل راجل.', gender: 1, f: function (s) { return s.g === 'm' || s.g === 'x'; } },
+    { t: 'القاتل ست.', gender: 1, f: function (s) { return s.g === 'f' || s.g === 'x'; } },
+    { t: 'القاتل لابس نظارة.', f: function (s) { return s.glasses; } },
+    { t: 'القاتل مش لابس نظارة.', f: function (s) { return !s.glasses; } },
+    { t: 'القاتل عنده شنب.', f: function (s) { return s.mustache; } },
+    { t: 'القاتل مش عنده شنب.', f: function (s) { return !s.mustache; } },
+    { t: 'القاتل عنده دقن.', f: function (s) { return s.beard; } },
+    { t: 'القاتل مش عنده دقن.', f: function (s) { return !s.beard; } },
+    { t: 'القاتل لابس كمامة على وشه.', f: function (s) { return s.mask; } },
+    { t: 'القاتل مش لابس كمامة.', f: function (s) { return !s.mask; } },
     { t: 'القاتل لابس حاجة على راسه.', f: function (s) { return s.head; } },
-    { t: 'القاتل ليس لابس حاجة على راسه.', f: function (s) { return !s.head; } }
+    { t: 'القاتل مش لابس حاجة على راسه.', f: function (s) { return !s.head; } }
   ];
 
   var NAMES_M = ['كريم', 'هشام', 'تامر', 'عمر', 'شريف', 'مازن', 'أيمن', 'خالد', 'زياد', 'سيف',
@@ -93,59 +99,72 @@
   }
 
   /* ---------- توليد القضية ---------- */
-  function buildCase() {
-    for (var attempt = 0; attempt < 400; attempt++) {
-      var set = shuffled(SUSPECTS).slice(0, GRID);
-      var killer = pick(set);
-      var remaining = set.slice();
-      var pool = CLUES.filter(function (c) {
-        if (!c.f(killer)) return false;
-        return set.some(function (s) { return s !== killer && !c.f(s); });
-      });
-      var chosen = [];
-      var ok = true;
-      while (remaining.length > 1) {
-        if (chosen.length >= MAX_CLUES) { ok = false; break; }
-        var target = (remaining.length - 1) * 0.6;
-        var best = null, bestScore = Infinity;
-        for (var i = 0; i < pool.length; i++) {
-          var out = remaining.filter(function (s) { return s !== killer && !pool[i].f(s); }).length;
-          if (!out) continue;
-          var score = Math.abs(out - target) + Math.random() * 0.9;
-          if (score < bestScore) { bestScore = score; best = pool[i]; }
-        }
-        if (!best) { ok = false; break; }
-        chosen.push(best);
-        pool = pool.filter(function (c) { return c !== best; });
-        remaining = remaining.filter(function (s) { return best.f(s); });
+  // بيرجع تلميحات سليمة للقضية، أو null لو مش قادر يضمن الحل
+  function solveFor(set, killer, minClues) {
+    var remaining = set.slice();
+    var pool = CLUES.filter(function (c) {
+      if (!c.f(killer)) return false;                              // القاتل لازم يحقق التلميح
+      if (killer.g === 'x' && c.gender) return false;               // وش محايد: مفيش تلميح نوع
+      return set.some(function (s) { return s !== killer && !c.f(s); }); // لازم يشيل واحد على الأقل
+    });
+    var chosen = [];
+    while (remaining.length > 1) {
+      if (chosen.length >= MAX_CLUES) return null;
+      var target = (remaining.length - 1) * 0.6;
+      var best = null, bestScore = Infinity;
+      for (var i = 0; i < pool.length; i++) {
+        var out = remaining.filter(function (s) { return s !== killer && !pool[i].f(s); }).length;
+        if (!out) continue;
+        var score = Math.abs(out - target) + Math.random() * 0.9;
+        if (score < bestScore) { bestScore = score; best = pool[i]; }
       }
-      if (!ok || remaining.length !== 1 || chosen.length < 3) continue;
-
-      var qm = shuffled(NAMES_M), qf = shuffled(NAMES_F), im = 0, jf = 0;
-      var board = shuffled(set).map(function (x) {
-        return { s: x, name: x.g === 'm' ? qm[im++] : qf[jf++] };
-      });
-      var kIdx = board.findIndex(function (b) { return b.s === killer; });
-      return {
-        id: Math.floor(Math.random() * 900) + 100,
-        place: pick(PLACES),
-        victim: pick(VICTIMS),
-        crime: pick(CRIMES),
-        motive: pick(MOTIVES),
-        board: board,
-        killer: kIdx,
-        clues: chosen.map(function (c) { return c.t; })
-      };
+      if (!best) return null;
+      chosen.push(best);
+      pool = pool.filter(function (c) { return c !== best; });
+      remaining = remaining.filter(function (s) { return best.f(s); });
     }
-    // خطة احتياطية لو التوليد فشل (نادر جدًا)
-    var fallback = shuffled(SUSPECTS).slice(0, GRID);
-    var qm2 = shuffled(NAMES_M), qf2 = shuffled(NAMES_F), im2 = 0, jf2 = 0;
-    var ki = 0;
+    if (chosen.length < (minClues || 3)) return null;
+    // تأكيد نهائي: مفيش غير القاتل، وكل تلميح بيشيل واحد على الأقل
+    var survivors = set.filter(function (s) {
+      return chosen.every(function (c) { return c.f(s); });
+    });
+    if (survivors.length !== 1 || survivors[0] !== killer) return null;
+    for (var j = 0; j < chosen.length; j++) {
+      var c2 = chosen[j];
+      var kills = set.filter(function (s) { return !c2.f(s); }).length;
+      if (!kills) return null;
+    }
+    return chosen;
+  }
+
+  function buildCase() {
+    var set = null, killer = null, chosen = null, attempt;
+    for (attempt = 0; attempt < 600 && !chosen; attempt++) {
+      set = shuffled(SUSPECTS).slice(0, GRID);
+      killer = pick(set);
+      chosen = solveFor(set, killer, 3);
+    }
+    // خطة احتياطية: نفس الشروط بالظبط، بس بنقبل قضية بتلميحين بدل تلاتة
+    for (attempt = 0; attempt < 600 && !chosen; attempt++) {
+      set = shuffled(SUSPECTS).slice(0, GRID);
+      killer = pick(set);
+      chosen = solveFor(set, killer, 2);
+    }
+    var qm = shuffled(NAMES_M), qf = shuffled(NAMES_F), im = 0, jf = 0;
+    var board = shuffled(set).map(function (x) {
+      var isF = x.g === 'f';
+      return { s: x, name: isF ? qf[jf++] : qm[im++] };
+    });
+    var kIdx = board.findIndex(function (b) { return b.s === killer; });
     return {
-      id: 111, place: pick(PLACES), victim: pick(VICTIMS), crime: pick(CRIMES), motive: pick(MOTIVES),
-      board: fallback.map(function (x) { return { s: x, name: x.g === 'm' ? qm2[im2++] : qf2[jf2++] }; }),
-      killer: ki,
-      clues: ['القاتل راجل.', 'القاتل ليس أشقر.', 'القاتل ليس عنده دقن.', 'القاتل ليس أصلع.']
+      id: Math.floor(Math.random() * 900) + 100,
+      place: pick(PLACES),
+      victim: pick(VICTIMS),
+      crime: pick(CRIMES),
+      motive: pick(MOTIVES),
+      board: board,
+      killer: kIdx,
+      clues: chosen.map(function (c) { return c.t; })
     };
   }
 
@@ -459,8 +478,8 @@
     buildOverlay();
     try {
       var tag = document.getElementById('buildTag');
-      if (tag && tag.textContent.indexOf('نسخة ١٣') !== 0) {
-        tag.textContent = 'نسخة ١٣ (لازم كل اللاعبين على نفس النسخة)';
+      if (tag && tag.textContent.indexOf('نسخة ١٤') !== 0) {
+        tag.textContent = 'نسخة ١٤ (لازم كل اللاعبين على نفس النسخة)';
       }
     } catch (e) {}
   }
