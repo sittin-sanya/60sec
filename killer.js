@@ -21,7 +21,6 @@
     { e: '👨', g: 'm', hair: 'black', head: false },
     { e: '👱‍♂️', g: 'm', hair: 'blonde', head: false },
     { e: '👨‍🦰', g: 'm', hair: 'red', head: false },
-    { e: '👨‍🦳', g: 'm', hair: 'grey', head: false },
     { e: '👨‍🦲', g: 'm', hair: 'bald', head: false },
     { e: '🤓', g: 'm', hair: 'black', head: false },
     { e: '👮', g: 'm', hair: 'hidden', head: true },
@@ -31,7 +30,6 @@
     { e: '👩', g: 'f', hair: 'black', head: false },
     { e: '👱‍♀️', g: 'f', hair: 'blonde', head: false },
     { e: '👩‍🦰', g: 'f', hair: 'red', head: false },
-    { e: '👩‍🦳', g: 'f', hair: 'grey', head: false },
     { e: '👩‍🦲', g: 'f', hair: 'bald', head: false },
     { e: '🧕', g: 'f', hair: 'hidden', head: true }
   ];
@@ -49,8 +47,6 @@
     { t: 'القاتل شعره أحمر.', f: function (s) { return HAIR(s, 'red'); } },
     { t: 'القاتل شعره أسود.', f: function (s) { return HAIR(s, 'black'); } },
     { t: 'القاتل ليس شعره أسود.', f: function (s) { return NOTHAIR(s, 'black'); } },
-    { t: 'القاتل شعره أبيض (شايب).', f: function (s) { return HAIR(s, 'grey'); } },
-    { t: 'القاتل ليس شايب.', f: function (s) { return NOTHAIR(s, 'grey'); } },
     { t: 'القاتل أصلع.', f: function (s) { return s.hair === 'bald'; } },
     { t: 'القاتل ليس أصلع.', f: function (s) { return s.hair !== 'bald'; } },
     { t: 'القاتل لابس حاجة على راسه.', f: function (s) { return s.head; } },
