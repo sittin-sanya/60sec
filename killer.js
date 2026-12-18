@@ -18,41 +18,41 @@
      كل مشتبه ليه صفات ظاهرة في وشه (الايموجي): النوع، لون الشعر،
      الصلع، الدقن، والغطا على الراس. التلميحات بتتشال من الصفات دي. */
   var SUSPECTS = [
-    { e: '👨', g: 'm', hair: 'black', beard: false, head: false },
-    { e: '👱‍♂️', g: 'm', hair: 'blonde', beard: false, head: false },
-    { e: '👨‍🦰', g: 'm', hair: 'red', beard: false, head: false },
-    { e: '👨‍🦳', g: 'm', hair: 'grey', beard: false, head: false },
-    { e: '👨‍🦲', g: 'm', hair: 'bald', beard: false, head: false },
-    { e: '🧔', g: 'm', hair: 'black', beard: true, head: false },
-    { e: '👮', g: 'm', hair: 'black', beard: false, head: true },
-    { e: '👷', g: 'm', hair: 'black', beard: false, head: true },
-    { e: '👳', g: 'm', hair: 'black', beard: false, head: true },
-    { e: '👨‍🍳', g: 'm', hair: 'black', beard: false, head: true },
-    { e: '🤓', g: 'm', hair: 'black', beard: false, head: false },
-    { e: '👩', g: 'f', hair: 'black', beard: false, head: false },
-    { e: '👱‍♀️', g: 'f', hair: 'blonde', beard: false, head: false },
-    { e: '👩‍🦰', g: 'f', hair: 'red', beard: false, head: false },
-    { e: '👩‍🦳', g: 'f', hair: 'grey', beard: false, head: false },
-    { e: '👩‍🦲', g: 'f', hair: 'bald', beard: false, head: false },
-    { e: '🧕', g: 'f', hair: 'black', beard: false, head: true }
+    { e: '👨', g: 'm', hair: 'black', head: false },
+    { e: '👱‍♂️', g: 'm', hair: 'blonde', head: false },
+    { e: '👨‍🦰', g: 'm', hair: 'red', head: false },
+    { e: '👨‍🦳', g: 'm', hair: 'grey', head: false },
+    { e: '👨‍🦲', g: 'm', hair: 'bald', head: false },
+    { e: '🤓', g: 'm', hair: 'black', head: false },
+    { e: '👮', g: 'm', hair: 'hidden', head: true },
+    { e: '👷', g: 'm', hair: 'hidden', head: true },
+    { e: '👳', g: 'm', hair: 'hidden', head: true },
+    { e: '👨‍🍳', g: 'm', hair: 'hidden', head: true },
+    { e: '👩', g: 'f', hair: 'black', head: false },
+    { e: '👱‍♀️', g: 'f', hair: 'blonde', head: false },
+    { e: '👩‍🦰', g: 'f', hair: 'red', head: false },
+    { e: '👩‍🦳', g: 'f', hair: 'grey', head: false },
+    { e: '👩‍🦲', g: 'f', hair: 'bald', head: false },
+    { e: '🧕', g: 'f', hair: 'hidden', head: true }
   ];
 
   /* ---------- التلميحات ---------- */
+  // مشتبه لابس حاجة على راسه = شعره مش ظاهر، فمفيش تلميح شعر بيشيله
+  var HAIR = function (s, v) { return s.hair === 'hidden' || s.hair === v; };
+  var NOTHAIR = function (s, v) { return s.hair === 'hidden' || s.hair !== v; };
   var CLUES = [
     { t: 'القاتل راجل.', f: function (s) { return s.g === 'm'; } },
     { t: 'القاتل ست.', f: function (s) { return s.g === 'f'; } },
-    { t: 'القاتل ليس أشقر.', f: function (s) { return s.hair !== 'blonde'; } },
-    { t: 'القاتل شعره أشقر.', f: function (s) { return s.hair === 'blonde'; } },
-    { t: 'القاتل ليس شعره أحمر.', f: function (s) { return s.hair !== 'red'; } },
-    { t: 'القاتل شعره أحمر.', f: function (s) { return s.hair === 'red'; } },
-    { t: 'القاتل شعره أسود.', f: function (s) { return s.hair === 'black'; } },
-    { t: 'القاتل ليس شعره أسود.', f: function (s) { return s.hair !== 'black'; } },
-    { t: 'القاتل شعره أبيض (شايب).', f: function (s) { return s.hair === 'grey'; } },
-    { t: 'القاتل ليس شايب.', f: function (s) { return s.hair !== 'grey'; } },
+    { t: 'القاتل ليس أشقر.', f: function (s) { return NOTHAIR(s, 'blonde'); } },
+    { t: 'القاتل شعره أشقر.', f: function (s) { return HAIR(s, 'blonde'); } },
+    { t: 'القاتل ليس شعره أحمر.', f: function (s) { return NOTHAIR(s, 'red'); } },
+    { t: 'القاتل شعره أحمر.', f: function (s) { return HAIR(s, 'red'); } },
+    { t: 'القاتل شعره أسود.', f: function (s) { return HAIR(s, 'black'); } },
+    { t: 'القاتل ليس شعره أسود.', f: function (s) { return NOTHAIR(s, 'black'); } },
+    { t: 'القاتل شعره أبيض (شايب).', f: function (s) { return HAIR(s, 'grey'); } },
+    { t: 'القاتل ليس شايب.', f: function (s) { return NOTHAIR(s, 'grey'); } },
     { t: 'القاتل أصلع.', f: function (s) { return s.hair === 'bald'; } },
     { t: 'القاتل ليس أصلع.', f: function (s) { return s.hair !== 'bald'; } },
-    { t: 'القاتل عنده دقن.', f: function (s) { return s.beard; } },
-    { t: 'القاتل ليس عنده دقن.', f: function (s) { return !s.beard; } },
     { t: 'القاتل لابس حاجة على راسه.', f: function (s) { return s.head; } },
     { t: 'القاتل ليس لابس حاجة على راسه.', f: function (s) { return !s.head; } }
   ];
