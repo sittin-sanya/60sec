@@ -176,15 +176,15 @@
       '.kl-story { font-size: 13px; line-height: 1.7; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; text-align: right; }',
       '.kl-story b { color: var(--ink); }',
       '.kl-clues { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 4px; }',
-      '.kl-clue { display: flex; gap: 8px; align-items: flex-start; border: 2px solid var(--teal); border-radius: 12px; padding: 7px 10px; background: var(--card); text-align: right; animation: klIn .3s ease; }',
+      '.kl-clue { display: flex; gap: 7px; align-items: flex-start; border: 2px solid var(--teal); border-radius: 12px; padding: 5px 9px; background: var(--card); text-align: right; animation: klIn .3s ease; }',
       '.kl-clue:first-child { box-shadow: 0 0 0 3px rgba(115,168,154,.18); }',
       '.kl-clue .n { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; background: var(--teal); color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 2px; }',
-      '.kl-clue .t { font-size: 15px; font-weight: 700; line-height: 1.45; }',
+      '.kl-clue .t { font-size: 14.5px; font-weight: 700; line-height: 1.4; }',
       '@keyframes klIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }',
       '.kl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0 4px; }',
       '.kl-s { position: relative; width: 100%; font-family: inherit; color: var(--ink); border: 1px solid var(--line); border-radius: 14px; background: var(--bg); padding: 6px 3px 5px; cursor: pointer; text-align: center; min-height: 74px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: opacity .15s, transform .12s; }',
       '.kl-s:active { transform: scale(.96); }',
-      '.kl-s .em { font-size: 30px; line-height: 1.1; }',
+      '.kl-s .em { font-size: 26px; line-height: 1.05; }',
       '.kl-s .nm { font-size: 10.5px; color: var(--ink2); }',
       '.kl-s .x { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; font-size: 40px; color: var(--red); font-weight: 800; }',
       '.kl-s.out { opacity: .45; }',
@@ -197,6 +197,7 @@
       '.kl-s.killer .nm { color: var(--red); font-weight: 700; text-decoration: none; }',
       '.kl-btnrow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }',
       '.kl-btnrow button { flex: 1 1 auto; }',
+      '.kl-mini { font-size: 14px; min-height: 38px; padding: 6px 10px; }',
       '.kl-note { color: var(--ink2); font-size: 12px; line-height: 1.8; margin-top: 10px; }',
       '.kl-res { font-size: 15px; line-height: 1.9; color: var(--ink2); }',
       '.kl-who { font-size: 26px; font-weight: 800; margin: 6px 0 2px; }',
@@ -296,7 +297,7 @@
       '<div class="kl-top"><span class="kl-tag">🕵️ قضية رقم ' + ar(cs.id) + '</span>' +
       '<span class="kl-timer" id="klTimer">' + ar(timeLeft || ROUND_SECONDS) + '</span></div>' +
       '<div class="kl-story">في <b>' + esc(cs.place) + '</b>، ' + esc(cs.victim) + ' ' + esc(cs.crime) +
-      '. الشاهد شاف اللي عملها وهو بيجري، ووصف لنا وصف واحد بس.<br>قدامكم ' + ar(GRID) + ' مشتبهين — استبعدوا اللي مش هو.</div>' +
+      '. الشاهد شاف اللي عملها وهو بيجري، ووصف لنا وصف واحد بس.</div>' +
       '<div class="kl-clues" id="klClues"></div>' +
       '<div class="kl-grid" id="klGrid"></div>' +
       '<div class="kl-btnrow">' +
@@ -305,8 +306,8 @@
       '</div>' +
       '<p class="kl-note" id="klNote">دوس على المشتبه فيه عشان تشيله من الدايرة.</p>' +
       '<div class="kl-btnrow" style="margin-top:8px">' +
-      '<button class="ghost" id="klMore2">⏱️ دقيقة كمان</button>' +
-      '<button class="ghost" id="klGiveUp">أنا مش عارف، وريني الحل 👀</button></div>';
+      '<button class="ghost kl-mini" id="klMore2">⏱️ دقيقة</button>' +
+      '<button class="ghost kl-mini" id="klGiveUp">👀 الحل</button></div>';
     renderClues();
     renderGrid();
     $('klMore').onclick = moreClue;
